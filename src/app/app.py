@@ -12,7 +12,12 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.config.config import ENSEMBLE_MODEL_PATH 
+# Define model path directly (works when running directly or as module)
+MODELS_DIR = PROJECT_ROOT / "models" / "saved"
+ENSEMBLE_MODEL_PATH = MODELS_DIR / "ensemble_model.pkl"
+
+# Convert to absolute path for reliability
+ENSEMBLE_MODEL_PATH = ENSEMBLE_MODEL_PATH.resolve() 
 
 # --- Lottie integration libraries and helper functions ---
 try:
@@ -124,7 +129,21 @@ def predict_fraud(data: pd.DataFrame, model_path=None):
         
         return results, None # Return results and no error
     except FileNotFoundError:
-        return None, f"🚫 Model file not found! Please ensure the model exists at: {model_path}"
+        # Try to use XGBoost model as fallback if ensemble is missing
+        fallback_model = MODELS_DIR / "XGBoost_model.pkl"
+        if fallback_model.exists():
+            try:
+                model = joblib.load(fallback_model)
+                predictions = model.predict(data_for_pred)
+                probabilities = model.predict_proba(data_for_pred)[:, 1]
+                results = pd.DataFrame({
+                    'Prediction': predictions,
+                    'Fraud Probability': probabilities
+                }, index=data.index)
+                return results, "⚠️ Using XGBoost model (ensemble_model.pkl not found). Run scripts/create_ensemble_model.py to create the ensemble model."
+            except:
+                pass
+        return None, f"🚫 Model file not found! Please ensure the model exists at: {model_path}\n\nTo create the ensemble model, run:\n  python scripts/create_ensemble_model.py\n\nOr run the training notebook: notebooks/training/model_training.ipynb"
     except Exception as e:
         return None, f"🚫 Error during prediction: {str(e)}"
 
