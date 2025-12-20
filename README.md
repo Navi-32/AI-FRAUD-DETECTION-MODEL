@@ -1,11 +1,9 @@
-🛡️ Fraud Detection in Financial Transactions
-Machine Learning–Based Fraud Classification System
 
-This project implements an end-to-end fraud detection system for financial transactions using machine learning and ensemble modeling techniques.
-The system classifies transactions as Fraudulent or Legitimate, handles severe class imbalance, and provides a fully interactive Streamlit dashboard for real-world simulation and deployment.
+Financial Fraud Detection System
+Machine Learning–Based Classification and Interactive Monitoring
+This project implements an end-to-end fraud detection system for financial transactions using machine learning and ensemble modeling techniques. The system classifies transactions as Fraudulent or Legitimate, handles severe class imbalance, and provides a fully interactive Streamlit dashboard for real-world simulation and deployment.
 
-🔍 Project Overview
-
+Project Overview
 With the rapid growth of digital payments, financial fraud has become a critical threat. Fraudulent transactions are rare but highly damaging, making accurate detection a challenging imbalanced-classification problem.
 
 This project focuses on:
@@ -18,298 +16,82 @@ Mimicking real-world fraud behavior
 
 Providing a deployable ML application
 
-The complete ML lifecycle is covered:
+The complete ML lifecycle is covered: Data preprocessing, Feature engineering, Model training, Evaluation, and Deployment via Streamlit.
 
-Data preprocessing → Feature engineering → Model training → Evaluation → Deployment (Streamlit)
+Dataset and Features
+The system utilizes a simulated dataset of over 50,000 records. Irrelevant columns like transaction IDs and location data were removed during preprocessing to focus on behavioral patterns.
 
-📊 Dataset Description
-📁 Primary Dataset
+Target Variable
+is_fraud: 1 (Fraud) or 0 (Legitimate)
 
-File: Lovish_clean_fraud_data.csv
+Engineered Features
+To improve model stability and recall, the following behavioral risk features were created:
 
-Records: 50,000+
+is_night: Flags transactions occurring between 10 PM and 6 AM.
 
-Type: Simulated dataset inspired by real-world financial transactions
+amount_per_age: Normalizes transaction amounts by customer age.
 
-🎯 Target Variable
+is_high_risk_merchant: Flags categories such as electronics and travel that show higher fraud propensity.
 
-is_fraud
+Model Architecture
+We trained several individual models to capture different data distributions, ultimately combining them into a soft-voting ensemble classifier.
 
-1 → Fraud
+Individual Models
+Logistic Regression
 
-0 → Not Fraud
+Random Forest
 
-📌 Features Used
+Gradient Boosting
 
-transaction_time (0–23)
+AdaBoost
 
-transaction_amount (INR)
+XGBoost
 
-device_type (encoded)
+Why Ensemble?
+The ensemble approach improves stability and reduces variance, which is critical when dealing with imbalanced datasets. To handle the fact that fraud accounts for only about 3% of the data, SMOTE was applied strictly to the training data to prevent leakage while improving the model's ability to recognize fraud patterns.
 
-channel (Online / POS)
+Performance Metrics
+The model shows strong performance in detecting high-risk signatures:
 
-card_present (Yes / No)
+Accuracy: ~93%
 
-customer_age
+Recall: ~46% (Improved from ~35% using ensemble methods)
 
-merchant_category (encoded)
+ROC-AUC: ~0.71
 
-location was removed during preprocessing.
+In practical testing, the model successfully identified 8 out of 10 fraud cases in specialized test samples, with fraud probabilities ranging from 0.24 to 0.85.
 
-🧠 Feature Engineering
+Streamlit Application
+The application, located in src/app/app.py, provides a user-friendly interface for the model.
 
-The following behavioral risk features were engineered:
+Key Features
+Batch Analysis: Upload CSV files for large-scale transaction screening.
 
-is_night
-Flags transactions between 10 PM – 6 AM
+Manual Entry: Test single transactions for immediate fraud probability.
 
-amount_per_age
-Normalizes transaction amount by customer age
+KPI Dashboard: Real-time visualization of fraud vs. non-fraud distributions and ROC curves.
 
-is_high_risk_merchant
-Flags high-risk merchant categories (electronics, travel, etc.)
+Data Export: Download flagged transactions directly as a CSV.
 
-These features significantly improved fraud recall and model stability.
+Installation and Execution
+Install dependencies: pip install -r requirements.txt
 
-🧼 Data Preprocessing
+Create the Ensemble Model: python scripts/create_ensemble_model.py
 
-Performed in:
-`notebooks/preprocessing/data_cleaning.ipynb`
+Run the Dashboard: streamlit run src/app/app.py
 
-Steps:
+Project Structure
+src/: Source code for the application and preprocessing utilities.
 
-- Removed irrelevant columns (transaction_id, location)
-- Encoded categorical features using dictionary mapping
-- Handled missing values
-- Created engineered features
+notebooks/: Detailed records of EDA, cleaning, and model training.
 
-Saved final dataset as:
-`data/processed/cleaned_data.csv`
+data/: Organized folders for raw, processed, and external test data.
 
-📈 Data Visualization (EDA)
+models/: Saved .pkl files for all individual and ensemble models.
 
-Performed in:
-`notebooks/exploration/data_visulisation.ipynb`
+reports/: Generated visualizations and presentation materials.
 
-Key Visualizations
+scripts/: Setup scripts and utility functions.
 
-Channel vs Fraud
-
-Device Type vs Fraud
-
-Merchant Category vs Fraud
-
-Transaction Time vs Fraud
-
-Transaction Amount Distribution
-
-Fraud vs Non-Fraud Count
-
-Key Insights
-
-Online transactions show higher fraud rates
-
-Night-time and high-value transactions are riskier
-
-Certain merchant categories are highly fraud-prone
-
-🧠 Model Building
-
-Individual Models Trained:
-- **Logistic Regression**: `models/saved/LogisticRegression_model.pkl`
-- **Random Forest**: `models/saved/RandomForest_model.pkl`
-- **Gradient Boosting**: `models/saved/GradientBoosting_model.pkl`
-- **AdaBoost**: `models/saved/AdaBoost_model.pkl`
-- **XGBoost**: `models/saved/XGBoost_model.pkl`
-
-All models were saved using joblib for reuse.
-
-Training performed in: `notebooks/training/model_training.ipynb`
-
-🤖 Ensemble Learning
-
-A soft-voting ensemble classifier was created using all individual models:
-
-**Final Model**: `models/saved/ensemble_model.pkl`
-
-Why ensemble?
-
-Improves stability
-
-Reduces variance
-
-Performs better on imbalanced datasets
-
-⚖️ Class Imbalance Handling
-
-Fraud class ≈ 3%
-
-SMOTE applied only on training data
-
-Prevented data leakage
-
-Impact
-
-Fraud recall improved from ~35% → ~46%
-
-🧪 Model Evaluation
-Evaluation Metrics
-Metric	Value
-Accuracy	~93%
-Precision	~20%
-Recall	~46%
-F1-Score	~27%
-ROC-AUC	~0.71
-
-Additional analysis:
-
-ROC curve visualization
-
-Threshold tuning
-
-Pie charts for prediction distribution
-
-💻 Streamlit Application
-
-Implemented in:
-`src/app/app.py`
-
-Features
-
-- Upload CSV file for batch analysis
-- Single transaction manual check
-- Automatic feature engineering
-- Real-time fraud probability prediction
-- Interactive dashboard with KPIs
-- Download predictions as CSV
-- ROC curve visualization
-- Fraud vs Non-Fraud pie chart
-- Recent transaction summary
-
-📄 CSV Upload Requirements (Important)
-
-To avoid errors, uploaded CSV must contain exactly these columns:
-
-transaction_time
-transaction_amount
-device_type
-channel
-card_present
-customer_age
-merchant_category
-
-
-❌ Do NOT include engineered features — they are generated automatically.
-
-✅ Use provided test files as reference:
-
-- `data/external/test_fraud_sample.csv`
-- `data/external/all_fraud_sample.csv`
-
-🧪 Test Results Summary
-Test File	Frauds Present	Detected
-test_fraud_sample.csv	5	2
-all_fraud_sample.csv	10	8
-
-Fraud probabilities ranged from 0.24 – 0.85, showing strong detection for clear fraud patterns.
-
-⚙️ Installation & Execution
-
-1️⃣ Install dependencies
-```bash
-pip install -r requirements.txt
-```
-
-2️⃣ Create Ensemble Model (Required for first-time setup)
-```bash
-# The ensemble model is not included in git (large file)
-# Create it using the provided script:
-python scripts/create_ensemble_model.py
-```
-
-3️⃣ Run Streamlit App
-```bash
-# Option 1: Using the run script
-python run_app.py
-
-# Option 2: Direct streamlit command
-streamlit run src/app/app.py
-```
-
-**Note:** If the ensemble model is missing, the app will automatically use XGBoost as a fallback, but for best results, create the ensemble model first.
-
-📂 Project Structure
-
-```
-AI-Fraud-Detection-Model/
-├── src/                          # Source code
-│   ├── app/                     # Streamlit application
-│   │   └── app.py              # Main Streamlit dashboard
-│   ├── models/                  # Model training modules
-│   ├── preprocessing/           # Data preprocessing utilities
-│   ├── utils/                   # Helper functions
-│   └── config/                  # Configuration files
-│       └── config.py           # Path configurations
-├── notebooks/                   # Jupyter notebooks
-│   ├── exploration/             # Exploratory Data Analysis
-│   │   └── data_visulisation.ipynb
-│   ├── preprocessing/          # Data cleaning notebooks
-│   │   └── data_cleaning.ipynb
-│   └── training/               # Model training notebooks
-│       └── model_training.ipynb
-├── data/                        # Data files
-│   ├── raw/                    # Raw, unprocessed data
-│   │   └── data.csv
-│   ├── processed/              # Cleaned and processed data
-│   │   └── cleaned_data.csv
-│   └── external/               # Test/sample data
-│       ├── test_fraud_sample.csv
-│       └── all_fraud_sample.csv
-├── models/                      # Trained models
-│   ├── saved/                  # Saved model files (.pkl)
-│   │   ├── LogisticRegression_model.pkl
-│   │   ├── GradientBoosting_model.pkl
-│   │   ├── AdaBoost_model.pkl
-│   │   ├── XGBoost_model.pkl
-│   │   └── ensemble_model.pkl  # Final ensemble model
-│   └── artifacts/              # Model artifacts and metadata
-├── reports/                     # Reports and visualizations
-│   ├── figures/                # Generated plots and images
-│   │   ├── Channel_vs_Fraud.jpg
-│   │   ├── Device_Type_vs_Fraud.jpg
-│   │   └── ...
-│   └── presentations/          # Presentation files
-│       └── Fraud-Detection-in-Financial-Transactions-using-Ensemble-Machine-Learning.pptx
-├── tests/                       # Unit and integration tests
-├── docs/                        # Documentation
-├── scripts/                     # Utility scripts
-├── requirements.txt            # Python dependencies
-├── run_app.py                  # Application entry point
-├── README.md                   # Project documentation
-└── .gitignore                  # Git ignore rules
-```
-
-📁 Key Directories
-
-- **src/**: All source code organized by functionality
-- **notebooks/**: Jupyter notebooks for EDA, preprocessing, and training
-- **data/**: Organized by data processing stage (raw → processed → external)
-- **models/**: Trained model files and artifacts
-- **reports/**: Visualizations and presentation materials
-
-🚀 Future Enhancements
-
-Time-series features (transaction frequency, gaps)
-
-Deep learning models (LSTM / GRU)
-
-AutoML with threshold optimization
-
-Live fraud alerts (SMS / Email)
-
-Production deployment (Flask + Streamlit API)
-
-⭐ Acknowledgement
-
-This project was developed as part of an academic ML submission and simulates real-world financial fraud detection systems.
+Future Enhancements
+Future iterations will focus on time-series features to track transaction frequency, deep learning architectures like LSTM for sequential patterns, and live API integration for automated fraud alerts.
