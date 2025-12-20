@@ -75,26 +75,22 @@ These features significantly improved fraud recall and model stability.
 🧼 Data Preprocessing
 
 Performed in:
-Lovish_data_preprocessing.ipynb
+`notebooks/preprocessing/data_cleaning.ipynb`
 
 Steps:
 
-Removed irrelevant columns (transaction_id, location)
-
-Encoded categorical features using dictionary mapping
-
-Handled missing values
-
-Created engineered features
+- Removed irrelevant columns (transaction_id, location)
+- Encoded categorical features using dictionary mapping
+- Handled missing values
+- Created engineered features
 
 Saved final dataset as:
-
-📁 Output: Lovish_processed_data.csv
+`data/processed/cleaned_data.csv`
 
 📈 Data Visualization (EDA)
 
 Performed in:
-Lovish_data_visulisation.ipynb
+`notebooks/exploration/data_visulisation.ipynb`
 
 Key Visualizations
 
@@ -119,21 +115,23 @@ Night-time and high-value transactions are riskier
 Certain merchant categories are highly fraud-prone
 
 🧠 Model Building
-Individual Models Trained
-Model	Saved File
-Logistic Regression	LogisticRegression_model.pkl
-Random Forest	RandomForest_model.pkl
-Gradient Boosting	GradientBoosting_model.pkl
-AdaBoost	AdaBoost_model.pkl
-XGBoost	XGBoost_model.pkl
+
+Individual Models Trained:
+- **Logistic Regression**: `models/saved/LogisticRegression_model.pkl`
+- **Random Forest**: `models/saved/RandomForest_model.pkl`
+- **Gradient Boosting**: `models/saved/GradientBoosting_model.pkl`
+- **AdaBoost**: `models/saved/AdaBoost_model.pkl`
+- **XGBoost**: `models/saved/XGBoost_model.pkl`
 
 All models were saved using joblib for reuse.
+
+Training performed in: `notebooks/training/model_training.ipynb`
 
 🤖 Ensemble Learning
 
 A soft-voting ensemble classifier was created using all individual models:
 
-Final Model: ensemble_model.pkl
+**Final Model**: `models/saved/ensemble_model.pkl`
 
 Why ensemble?
 
@@ -175,21 +173,19 @@ Pie charts for prediction distribution
 💻 Streamlit Application
 
 Implemented in:
-Lovish_main.py
+`src/app/app.py`
 
 Features
 
-Upload CSV file
-
-Automatic feature engineering
-
-Fraud probability prediction
-
-Download predictions as CSV
-
-ROC curve visualization
-
-Fraud vs Non-Fraud pie chart
+- Upload CSV file for batch analysis
+- Single transaction manual check
+- Automatic feature engineering
+- Real-time fraud probability prediction
+- Interactive dashboard with KPIs
+- Download predictions as CSV
+- ROC curve visualization
+- Fraud vs Non-Fraud pie chart
+- Recent transaction summary
 
 📄 CSV Upload Requirements (Important)
 
@@ -208,9 +204,8 @@ merchant_category
 
 ✅ Use provided test files as reference:
 
-test_fraud_sample.csv
-
-all_fraud_sample.csv
+- `data/external/test_fraud_sample.csv`
+- `data/external/all_fraud_sample.csv`
 
 🧪 Test Results Summary
 Test File	Frauds Present	Detected
@@ -220,29 +215,79 @@ all_fraud_sample.csv	10	8
 Fraud probabilities ranged from 0.24 – 0.85, showing strong detection for clear fraud patterns.
 
 ⚙️ Installation & Execution
+
 1️⃣ Install dependencies
-pip install -r requirements_versioned.txt
+```bash
+pip install -r requirements.txt
+```
 
 2️⃣ Run Streamlit App
-streamlit run Lovish_main.py
+```bash
+# Option 1: Using the run script
+python run_app.py
 
-📂 Project Files
+# Option 2: Direct streamlit command
+streamlit run src/app/app.py
+```
 
-Includes:
+📂 Project Structure
 
-Clean & processed datasets
+```
+AI-Fraud-Detection-Model/
+├── src/                          # Source code
+│   ├── app/                     # Streamlit application
+│   │   └── app.py              # Main Streamlit dashboard
+│   ├── models/                  # Model training modules
+│   ├── preprocessing/           # Data preprocessing utilities
+│   ├── utils/                   # Helper functions
+│   └── config/                  # Configuration files
+│       └── config.py           # Path configurations
+├── notebooks/                   # Jupyter notebooks
+│   ├── exploration/             # Exploratory Data Analysis
+│   │   └── data_visulisation.ipynb
+│   ├── preprocessing/          # Data cleaning notebooks
+│   │   └── data_cleaning.ipynb
+│   └── training/               # Model training notebooks
+│       └── model_training.ipynb
+├── data/                        # Data files
+│   ├── raw/                    # Raw, unprocessed data
+│   │   └── data.csv
+│   ├── processed/              # Cleaned and processed data
+│   │   └── cleaned_data.csv
+│   └── external/               # Test/sample data
+│       ├── test_fraud_sample.csv
+│       └── all_fraud_sample.csv
+├── models/                      # Trained models
+│   ├── saved/                  # Saved model files (.pkl)
+│   │   ├── LogisticRegression_model.pkl
+│   │   ├── GradientBoosting_model.pkl
+│   │   ├── AdaBoost_model.pkl
+│   │   ├── XGBoost_model.pkl
+│   │   └── ensemble_model.pkl  # Final ensemble model
+│   └── artifacts/              # Model artifacts and metadata
+├── reports/                     # Reports and visualizations
+│   ├── figures/                # Generated plots and images
+│   │   ├── Channel_vs_Fraud.jpg
+│   │   ├── Device_Type_vs_Fraud.jpg
+│   │   └── ...
+│   └── presentations/          # Presentation files
+│       └── Fraud-Detection-in-Financial-Transactions-using-Ensemble-Machine-Learning.pptx
+├── tests/                       # Unit and integration tests
+├── docs/                        # Documentation
+├── scripts/                     # Utility scripts
+├── requirements.txt            # Python dependencies
+├── run_app.py                  # Application entry point
+├── README.md                   # Project documentation
+└── .gitignore                  # Git ignore rules
+```
 
-Jupyter notebooks
+📁 Key Directories
 
-All trained ML models
-
-Streamlit dashboard
-
-Visualization images
-
-Ensemble model
-
-Large model files (.pkl) are managed using Git LFS.
+- **src/**: All source code organized by functionality
+- **notebooks/**: Jupyter notebooks for EDA, preprocessing, and training
+- **data/**: Organized by data processing stage (raw → processed → external)
+- **models/**: Trained model files and artifacts
+- **reports/**: Visualizations and presentation materials
 
 🚀 Future Enhancements
 

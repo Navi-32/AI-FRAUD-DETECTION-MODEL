@@ -4,7 +4,15 @@ import joblib
 import matplotlib.pyplot as plt
 from sklearn.metrics import roc_curve, auc
 import io
-import numpy as np 
+import numpy as np
+import sys
+from pathlib import Path
+
+# Add project root to path for imports
+PROJECT_ROOT = Path(__file__).parent.parent.parent
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.config.config import ENSEMBLE_MODEL_PATH 
 
 # --- Lottie integration libraries and helper functions ---
 try:
@@ -38,11 +46,14 @@ except ImportError:
     
 # --- ML Model Wrapper Function (DITTO SAME LOGIC) ---
 # This function encapsulates your core prediction logic for reuse in both single and batch modes.
-def predict_fraud(data: pd.DataFrame, model_path="ensemble_model.pkl"):
+def predict_fraud(data: pd.DataFrame, model_path=None):
     """
     Performs feature engineering and prediction using the loaded model.
     The logic here is kept DITTO SAME as the original request.
     """
+    if model_path is None:
+        model_path = str(ENSEMBLE_MODEL_PATH)
+    
     data_for_pred = data.copy()
 
     # DITTO SAME Feature Engineering
@@ -113,7 +124,7 @@ def predict_fraud(data: pd.DataFrame, model_path="ensemble_model.pkl"):
         
         return results, None # Return results and no error
     except FileNotFoundError:
-        return None, "🚫 Model file not found! Please ensure 'ensemble_model.pkl' is in the application directory."
+        return None, f"🚫 Model file not found! Please ensure the model exists at: {model_path}"
     except Exception as e:
         return None, f"🚫 Error during prediction: {str(e)}"
 

@@ -1,0 +1,3 @@
+# This file ensures the processed data directory is tracked by git
+# Add processed data files here (they will be ignored by .gitignore)
+
