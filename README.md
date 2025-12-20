@@ -221,7 +221,14 @@ Fraud probabilities ranged from 0.24 – 0.85, showing strong detection for clea
 pip install -r requirements.txt
 ```
 
-2️⃣ Run Streamlit App
+2️⃣ Create Ensemble Model (Required for first-time setup)
+```bash
+# The ensemble model is not included in git (large file)
+# Create it using the provided script:
+python scripts/create_ensemble_model.py
+```
+
+3️⃣ Run Streamlit App
 ```bash
 # Option 1: Using the run script
 python run_app.py
@@ -229,6 +236,8 @@ python run_app.py
 # Option 2: Direct streamlit command
 streamlit run src/app/app.py
 ```
+
+**Note:** If the ensemble model is missing, the app will automatically use XGBoost as a fallback, but for best results, create the ensemble model first.
 
 📂 Project Structure
 

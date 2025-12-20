@@ -31,6 +31,20 @@ Get up and running with the AI Fraud Detection Model in minutes!
    pip install -r requirements.txt
    ```
 
+4. **Create the ensemble model** (Required for first-time setup)
+   ```bash
+   # The ensemble model is not included in git (large binary file)
+   # This script will create it from individual trained models
+   python scripts/create_ensemble_model.py
+   ```
+   
+   **Note:** This step is required before running the app. The script will:
+   - Load all available individual models
+   - Create and train an ensemble model
+   - Save it to `models/saved/ensemble_model.pkl`
+   
+   If you skip this step, the app will use XGBoost as a fallback, but the ensemble model provides better performance.
+
 ## Running the Application
 
 ### Option 1: Using the run script (Recommended)
